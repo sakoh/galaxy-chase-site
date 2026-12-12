@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galaxy Chase · A clearer view through the chase</title>
+<meta name="description" content="Cleared barriers move out of the camera’s way, the ship stays steady at takeoff, and ice cave edges hold still as you cross them.">
+<meta property="og:title" content="Galaxy Chase · A clearer view through the chase">
+<meta property="og:description" content="Cleared barriers move out of the camera’s way, the ship stays steady at takeoff, and ice cave edges hold still as you cross them.">
+<meta property="og:image" content="https://galaxy-chase.com/changelogs/2026-12-11-1531-flicker-fixes/media/comparison.jpg">
+<meta property="og:url" content="https://galaxy-chase.com/changelogs/2026-12-11-1531-flicker-fixes/">
+<meta property="og:type" content="article">
+<meta name="changelog:date" content="2026-12-11">
+<meta name="changelog:time" content="15:31">
+<meta name="changelog:kind" content="Fix">
+<meta name="changelog:nav" content="Flicker fixes">
+<meta name="changelog:thumb" content="comparison">
+<meta name="changelog:title" content="A clearer view through the chase">
+<style>
+  :root {
+    --bg: #070a19;
+    --panel: #0f1430;
+    --line: rgba(255, 255, 255, 0.12);
+    --text: #eef2ff;
+    --muted: #a9b1d6;
+    --cyan: #14ebff;
+    --magenta: #ff33b8;
+    --accent: #ff7a1a;
+    --gold: #ffd12e;
+    --emerald: #29ff9e;
+    --ice: #9eebff;
+    --crimson: #ff3d52;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 500px at 10% -10%, rgba(20, 235, 255, 0.14), transparent 60%),
+      radial-gradient(800px 500px at 100% 10%, rgba(255, 122, 26, 0.12), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+  }
+  a { color: var(--cyan); }
+  .wrap { max-width: 1600px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 820px) { .wrap, .tabs-inner { padding: 0 20px; } }
+
+  header.wrap { padding-top: 32px; padding-bottom: 8px; }
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; padding: 34px 36px;
+    border: 1px solid var(--line); border-radius: 24px;
+    background: linear-gradient(135deg, rgba(20, 235, 255, 0.08), rgba(255, 122, 26, 0.06)), var(--panel);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  }
+  .submenu { border-left: 1px solid var(--line); padding-left: 28px; }
+  .submenu-title {
+    font: 700 12px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.2em;
+    color: var(--muted); margin: 6px 0 12px; text-transform: uppercase;
+  }
+  .submenu ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: sub; }
+  .submenu a {
+    display: flex; gap: 12px; align-items: baseline; padding: 9px 12px; border-radius: 10px;
+    color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px;
+  }
+  .submenu a::before {
+    counter-increment: sub; content: counter(sub, decimal-leading-zero);
+    font: 700 12px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--cyan);
+  }
+  .submenu a:hover { background: rgba(255, 255, 255, 0.06); }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding: 24px; gap: 22px; }
+    .submenu { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 18px; }
+  }
+  .eyebrow {
+    font: 700 12px/1 ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: 0.22em; color: var(--cyan); text-transform: uppercase;
+  }
+  h1 {
+    margin: 10px 0 12px; font-size: clamp(34px, 5vw, 54px); line-height: 1.05;
+    font-weight: 900; font-style: italic; letter-spacing: -0.01em;
+    background: linear-gradient(100deg, #fff, var(--cyan) 55%, var(--accent));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lede { max-width: 760px; color: var(--muted); font-size: 18px; margin: 0; }
+  .meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font: 600 12px/1 ui-monospace, "SF Mono", Menlo, monospace;
+    padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted);
+    background: rgba(255,255,255,0.03);
+  }
+
+
+  section { padding: 44px 0 8px; scroll-margin-top: 56px; }
+  h2 { font-size: 26px; margin: 0 0 6px; font-weight: 900; }
+  .section-intro { color: var(--muted); margin: 0 0 24px; max-width: 780px; }
+
+  .video-layout { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 32px; align-items: start; }
+  .phone {
+    border-radius: 34px; padding: 10px; background: #000;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.14), 0 20px 60px rgba(20, 235, 255, 0.18);
+  }
+  .phone video, .phone img { display: block; width: 100%; border-radius: 26px; background: #000; }
+  .chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 760px; }
+  .chapters button {
+    width: 100%; text-align: left; display: flex; gap: 12px; align-items: baseline;
+    padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--text); font: inherit; cursor: pointer;
+  }
+  .chapters button:hover { border-color: rgba(20, 235, 255, 0.55); }
+  .chapters button.active { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan) inset; }
+  .chapters .t { font: 700 13px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--cyan); min-width: 42px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; max-width: 760px; }
+
+  .entry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 26px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .card .shot { background: #000; cursor: zoom-in; border: 0; padding: 0; display: block; width: 100%; }
+  .card .shot img { display: block; width: 100%; height: auto; }
+  .entry-grid .card { flex-direction: row; }
+  .entry-grid .card .shot { width: min(46%, 320px); flex: none; }
+  .card .body { padding: 16px 18px 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .num { font: 700 12px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted); margin-bottom: 8px; display: block; }
+  .tag {
+    display: inline-block; margin-bottom: 10px; padding: 4px 9px; border-radius: 999px;
+    font: 800 11px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.08em;
+  }
+  .tag.gold, .tag.hold { background: rgba(255, 209, 46, 0.14); color: var(--gold); border: 1px solid rgba(255, 209, 46, 0.45); }
+  .tag.emerald, .tag.run { background: rgba(41, 255, 158, 0.12); color: var(--emerald); border: 1px solid rgba(41, 255, 158, 0.4); }
+  .tag.ice { background: rgba(158, 235, 255, 0.12); color: var(--ice); border: 1px solid rgba(158, 235, 255, 0.45); }
+  .tag.cyan { background: rgba(20, 235, 255, 0.12); color: var(--cyan); border: 1px solid rgba(20, 235, 255, 0.45); }
+  .tag.magenta, .tag.screen { background: rgba(255, 51, 184, 0.12); color: var(--magenta); border: 1px solid rgba(255, 51, 184, 0.45); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: -8px 0 24px; color: var(--muted); font-size: 14px; align-items: center; }
+
+  .fixes { display: grid; gap: 14px; counter-reset: fix; }
+  .fix {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px 18px 64px;
+    position: relative;
+  }
+  .fix::before {
+    counter-increment: fix; content: counter(fix);
+    position: absolute; left: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 900; color: #000; background: var(--cyan);
+  }
+  .fix h3 { margin: 0 0 4px; font-size: 17px; }
+  .fix p { margin: 0; color: var(--muted); max-width: 900px; }
+  .fix .status { margin-top: 8px; font-size: 14px; }
+  .fix .status.ok { color: var(--emerald); }
+  .fix .status.warn { color: var(--gold); }
+  .fix .status.bad { color: var(--crimson); }
+  .ok { color: var(--emerald); }
+  .warn { color: var(--gold); }
+  .bad { color: var(--crimson); }
+  .tag.crimson { background: rgba(255, 61, 82, 0.12); color: var(--crimson); border: 1px solid rgba(255, 61, 82, 0.45); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .panel h3 { margin: 0 0 10px; font-size: 17px; }
+  .panel ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  .panel li { margin: 6px 0; }
+  code { font: 13px ui-monospace, "SF Mono", Menlo, monospace; color: var(--text); background: rgba(255,255,255,0.07); padding: 1px 5px; border-radius: 5px; }
+
+  a.file-link { text-decoration: none; }
+  a.file-link code { color: var(--cyan); border: 1px solid rgba(20,235,255,0.35); }
+  a.file-link:hover code { background: rgba(20,235,255,0.15); }
+  .panel-note { color: var(--muted); margin: -4px 0 10px; font-size: 14px; }
+  footer { padding: 48px 0 64px; color: var(--muted); font-size: 14px; }
+
+  .lightbox {
+    position: fixed; inset: 0; z-index: 20; display: none;
+    background: rgba(2, 3, 10, 0.92); align-items: center; justify-content: center; padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-height: 100%; }
+  .lightbox img { max-height: calc(100vh - 120px); max-width: 100%; border-radius: 22px; box-shadow: 0 0 0 1px rgba(255,255,255,0.15); }
+  .lightbox figcaption { color: var(--muted); font-size: 14px; text-align: center; }
+  .lightbox .ctrl {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line);
+    background: rgba(255,255,255,0.06); color: var(--text); font-size: 22px; cursor: pointer;
+  }
+  .lightbox .prev { left: 20px; }
+  .lightbox .next { right: 20px; }
+  .lightbox .close { top: 34px; right: 20px; transform: none; }
+
+  @media (max-width: 820px) {
+    .video-layout, .two-col, .entry-grid { grid-template-columns: 1fr; }
+    .entry-grid .card { flex-direction: column; }
+    .entry-grid .card .shot { width: 100%; }
+    .phone { max-width: 380px; margin: 0 auto; }
+  }
+  .tabs {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(7, 10, 25, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs-inner { max-width: 1600px; margin: 0 auto; padding: 0 32px; display: flex; gap: 6px; }
+  .tabs a {
+    display: block; padding: 14px 14px 12px; margin-bottom: -1px;
+    font: 700 14px/20px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent;
+  }
+  .tabs a:first-child { margin-left: -14px; }
+  .tabs a:hover { color: var(--text); }
+  .tabs a[aria-current="page"] { color: var(--text); border-bottom-color: var(--cyan); }
+</style>
+</head>
+<body>
+<nav class="tabs" aria-label="Pages"><div class="tabs-inner" id="tabs"></div></nav>
+<header class="wrap" id="top"></header>
+<main class="wrap" id="main"></main>
+<footer class="wrap"><a class="site-link" href="https://galaxy-chase.com/">galaxy-chase.com</a> · <a class="site-link" href="https://galaxy-chase.com/support/">Support</a> · <a class="site-link" href="https://galaxy-chase.com/privacy/">Privacy</a></footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <button class="ctrl close" aria-label="Close">✕</button>
+  <button class="ctrl prev" aria-label="Previous">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="ctrl next" aria-label="Next">›</button>
+</div>
+
+<script>
+const PAGE = {
+  "nav": "Flicker fixes",
+  "title": "A clearer view through the chase",
+  "lede": "A striped barrier could fill the screen at Blacksite K-9 a split second after you’d made it past. Now it retracts as soon as you’re clear, so you can see what’s coming down the corridor.",
+  "chips": [
+    "December 11, 2026",
+    "Fix"
+  ],
+  "tags": {
+    "before": [
+      "BEFORE",
+      "crimson"
+    ],
+    "after": [
+      "AFTER",
+      "emerald"
+    ]
+  },
+  "sections": [
+    {
+      "id": "video",
+      "nav": "Watch the comparison",
+      "title": "Before and after, side by side",
+      "kind": "video",
+      "intro": "Both sides follow the same run. Before is on the left and after is on the right. Watch the yellow stripe at 318 points, then follow the ship off the pad and the runner through Glacia’s ice cave.",
+      "src": "media/gameplay.mp4",
+      "poster": "media/comparison.jpg",
+      "chapters": [
+        {
+          "t": 0,
+          "label": "Approach the striped barrier"
+        },
+        {
+          "t": 2.417,
+          "label": "Score 318 · the barrier clears"
+        },
+        {
+          "t": 3.8,
+          "label": "Run to the getaway ship"
+        },
+        {
+          "t": 6.417,
+          "label": "Lift off"
+        },
+        {
+          "t": 9.217,
+          "label": "Enter the ice cave on Glacia"
+        },
+        {
+          "t": 15.8,
+          "label": "Return to the open track"
+        }
+      ],
+      "note": "17 seconds with the game’s own sound. Both ice cave runs play at double speed. <a href=\"media/gameplay.mp4\">Open the full-size comparison<\/a>."
+    },
+    {
+      "id": "pairs",
+      "nav": "Paired screenshots",
+      "title": "The same moments, frame by frame",
+      "kind": "cards",
+      "layout": "grid",
+      "intro": "Select a picture for a closer look. Each pair shows the same instant on the two sides of the video.",
+      "items": [
+        {
+          "id": "01-before-barrier",
+          "title": "The barrier, before",
+          "tag": "before",
+          "text": "At 318 points and 41 coins, the runner has cleared the obstacle. The yellow stripe still fills the camera’s view."
+        },
+        {
+          "id": "02-after-barrier",
+          "title": "The barrier, after",
+          "tag": "after",
+          "text": "At the same instant the barrier has retracted. You can already see the next striped obstacle down the corridor."
+        },
+        {
+          "id": "03-before-liftoff",
+          "title": "The ship, before",
+          "tag": "before",
+          "text": "As the ship leaves the pad, watch the orange trim around the engines and the outline of the cockpit. Those edges could flicker as the camera followed the ship."
+        },
+        {
+          "id": "04-after-liftoff",
+          "title": "The ship, after",
+          "tag": "after",
+          "text": "The cockpit and both engine housings keep their outlines as the station drops out of view."
+        },
+        {
+          "id": "05-before-entrance",
+          "title": "The ice cave, before",
+          "tag": "before",
+          "text": "Follow the pale floor up to the arch. Its edge could shimmer where the open track met the tunnel."
+        },
+        {
+          "id": "06-after-entrance",
+          "title": "The ice cave, after",
+          "tag": "after",
+          "text": "The threshold and the beam overhead each hold a single edge as the runner passes underneath."
+        },
+        {
+          "id": "07-before-exit",
+          "title": "Back into daylight, before",
+          "tag": "before",
+          "text": "At the far end of the cave, the bright sky makes the straight edge of the roof easier to follow."
+        },
+        {
+          "id": "08-after-exit",
+          "title": "Back into daylight, after",
+          "tag": "after",
+          "text": "The runner stays in the right lane as the roof passes overhead and the open track comes back into view."
+        }
+      ]
+    },
+    {
+      "id": "videos",
+      "nav": "Watch each run",
+      "title": "The two runs on their own",
+      "kind": "panels",
+      "panels": [
+        {
+          "title": "Before",
+          "items": [
+            "<video controls playsinline preload=\"metadata\" aria-label=\"Before the fixes\" src=\"media/before.mp4\" poster=\"media/01-before-barrier.jpg\" style=\"display:block;width:100%;max-width:380px;margin:0 auto;border-radius:18px\"><\/video>"
+          ]
+        },
+        {
+          "title": "After",
+          "items": [
+            "<video controls playsinline preload=\"metadata\" aria-label=\"After the fixes\" src=\"media/after.mp4\" poster=\"media/02-after-barrier.jpg\" style=\"display:block;width:100%;max-width:380px;margin:0 auto;border-radius:18px\"><\/video>"
+          ]
+        }
+      ]
+    }
+  ],
+  "eyebrow": "Galaxy Chase · Changelog",
+  "changes": null,
+  "tagLegend": {}
+};
+
+const $ = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const tag = (key) => { const [label, color] = PAGE.tags[key] || [key, "cyan"]; return `<span class="tag ${color}">${label}</span>`; };
+const fileAnchor = (path) => "file-" + path.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const fileLink = (path) => {
+  const name = `<code>${path.split("/").pop()}</code>`;
+  return PAGE.changes ? `<a class="file-link" href="${PAGE.changes.href}#${fileAnchor(path)}" title="${path}">${name}</a>` : name;
+};
+const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+const attr = (s) => String(s).replace(/"/g, "&quot;").replace(/<[^>]*>/g, "");
+
+document.getElementById("top").innerHTML = `
+  <div class="hero">
+    <div>
+      <div class="eyebrow">${PAGE.eyebrow}</div>
+      <h1>${PAGE.title}</h1>
+      <p class="lede">${PAGE.lede}</p>
+      <div class="meta">${PAGE.chips.map((c) => `<span class="chip">${c}</span>`).join("")}</div>
+    </div>
+    <nav class="submenu" aria-label="On this page">
+      <div class="submenu-title">On this page</div>
+      <ol>${PAGE.sections.map((s) => `<li><a href="#${s.id}">${s.nav || s.title}</a></li>`).join("")}</ol>
+    </nav>
+  </div>`;
+document.getElementById("tabs").innerHTML =
+  `<a href="../">All updates</a><a href="#" aria-current="page">${PAGE.nav}</a>`;
+
+const main = document.getElementById("main");
+const intro = (s) => (s.intro ? `<p class="section-intro">${s.intro}</p>` : "");
+const shot = (item, caption) => `
+  <button class="shot" data-src="media/${item.id}.jpg" data-full="screens/${item.id}.jpg" data-caption="${attr(caption)}">
+    <img src="media/${item.id}.jpg" alt="${attr(item.title)}" loading="lazy">
+  </button>`;
+
+const RENDER = {
+  video(s) {
+    const el = $(`<section id="${s.id}"><h2>${s.title}</h2>${intro(s)}
+      <div class="video-layout">
+        <div class="phone"><video src="${s.src}" poster="${s.poster || ""}" controls playsinline preload="metadata"></video></div>
+        <div><ol class="chapters"></ol>${s.note ? `<p class="note">${s.note}</p>` : ""}</div>
+      </div></section>`);
+    const video = el.querySelector("video"), list = el.querySelector(".chapters");
+    (s.chapters || []).forEach((c) => {
+      const b = $(`<button><span class="t">${fmt(c.t)}</span><span>${c.label}</span></button>`);
+      b.addEventListener("click", () => { video.currentTime = c.t; video.play(); });
+      const li = document.createElement("li"); li.appendChild(b); list.appendChild(li);
+    });
+    video.addEventListener("timeupdate", () => {
+      let active = -1;
+      (s.chapters || []).forEach((c, i) => { if (video.currentTime >= c.t) active = i; });
+      [...list.querySelectorAll("button")].forEach((b, i) => b.classList.toggle("active", i === active));
+    });
+    return el;
+  },
+  cards(s) {
+    const legend = (s.legend || []).length
+      ? `<div class="legend">${s.legend.map((k) => `${tag(k)} ${PAGE.tagLegend?.[k] || ""}`).join(" ")}</div>` : "";
+    const el = $(`<section id="${s.id}"><h2>${s.title}</h2>${intro(s)}${legend}
+      <div class="${s.layout === "wide" ? "entry-grid" : "steps"}"></div></section>`);
+    const grid = el.querySelector(".entry-grid, .steps");
+    s.items.forEach((item, i) => {
+      const caption = s.numbered ? `${i + 1}. ${item.title}` : item.title;
+      grid.appendChild($(`<article class="card">${shot(item, caption)}
+        <div class="body">
+          ${s.numbered ? `<span class="num">STEP ${i + 1}</span>` : ""}
+          ${item.tag ? tag(item.tag) : ""}
+          <h3>${item.title}</h3><p>${item.text}</p>
+        </div></article>`));
+    });
+    return el;
+  },
+  numbered(s) {
+    const el = $(`<section id="${s.id}"><h2>${s.title}</h2>${intro(s)}<div class="fixes"></div></section>`);
+    s.items.forEach((f) => el.querySelector(".fixes").appendChild($(`<div class="fix"><h3>${f.title}</h3><p>${f.text}</p>
+      ${f.status ? `<p class="status ${f.statusKind || "ok"}">${f.status}</p>` : ""}</div>`)));
+    return el;
+  },
+  panels(s) {
+    const el = $(`<section id="${s.id}"><h2>${s.title}</h2>${intro(s)}<div class="two-col"></div></section>`);
+    const grid = el.querySelector(".two-col");
+    s.panels.forEach((p, i) => {
+      const item = (x) => typeof x === "string" ? x
+        : `${x.files.map(fileLink).join(", ")}${x.text ? `: ${x.text}` : ""}`;
+      const panel = $(`<div class="panel"><h3>${p.title}</h3>${p.note ? `<p class="panel-note">${p.note}</p>` : ""}
+        <ul>${p.items.map((x) => `<li>${item(x)}</li>`).join("")}</ul></div>`);
+      if (s.panels.length % 2 === 1 && i === s.panels.length - 1) panel.style.gridColumn = "1 / -1";
+      grid.appendChild(panel);
+    });
+    return el;
+  },
+};
+
+PAGE.sections.forEach((s) => {
+  main.appendChild(RENDER[s.kind](s));
+});
+
+const shots = [...document.querySelectorAll(".shot")];
+const box = document.getElementById("lightbox");
+const boxImg = box.querySelector("img"), boxCap = box.querySelector("figcaption");
+let current = 0;
+function show(i) {
+  current = (i + shots.length) % shots.length;
+  const s = shots[current];
+  boxImg.src = s.dataset.src;
+  boxImg.alt = s.dataset.caption;
+  boxCap.innerHTML = `${s.dataset.caption} · <a href="${s.dataset.full}" target="_blank" rel="noopener">full resolution</a>`;
+  box.classList.add("open");
+}
+shots.forEach((s, i) => s.addEventListener("click", () => show(i)));
+box.querySelector(".close").addEventListener("click", () => box.classList.remove("open"));
+box.querySelector(".prev").addEventListener("click", (e) => { e.stopPropagation(); show(current - 1); });
+box.querySelector(".next").addEventListener("click", (e) => { e.stopPropagation(); show(current + 1); });
+box.addEventListener("click", (e) => { if (e.target === box) box.classList.remove("open"); });
+document.addEventListener("keydown", (e) => {
+  if (!box.classList.contains("open")) return;
+  if (e.key === "Escape") box.classList.remove("open");
+  if (e.key === "ArrowLeft") show(current - 1);
+  if (e.key === "ArrowRight") show(current + 1);
+});
+</script>
+</body>
+</html>

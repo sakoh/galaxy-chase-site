@@ -1,0 +1,138 @@
+{
+  "slug": "flicker-fixes",
+  "date": "2026-12-11",
+  "time": "15:31",
+  "kind": "Fix",
+  "nav": "Flicker fixes",
+  "title": "A clearer view through the chase",
+  "thumb": "comparison",
+  "summary": "Cleared barriers move out of the camera’s way, the ship stays steady at takeoff, and ice cave edges hold still as you cross them.",
+  "lede": "A striped barrier could fill the screen at Blacksite K-9 a split second after you’d made it past. Now it retracts as soon as you’re clear, so you can see what’s coming down the corridor.",
+  "chips": [],
+  "tags": {
+    "before": [
+      "BEFORE",
+      "crimson"
+    ],
+    "after": [
+      "AFTER",
+      "emerald"
+    ]
+  },
+  "sections": [
+    {
+      "id": "video",
+      "nav": "Watch the comparison",
+      "title": "Before and after, side by side",
+      "kind": "video",
+      "intro": "Both sides follow the same run. Before is on the left and after is on the right. Watch the yellow stripe at 318 points, then follow the ship off the pad and the runner through Glacia’s ice cave.",
+      "src": "media/gameplay.mp4",
+      "poster": "media/comparison.jpg",
+      "chapters": [
+        {
+          "t": 0,
+          "label": "Approach the striped barrier"
+        },
+        {
+          "t": 2.417,
+          "label": "Score 318 · the barrier clears"
+        },
+        {
+          "t": 3.8,
+          "label": "Run to the getaway ship"
+        },
+        {
+          "t": 6.417,
+          "label": "Lift off"
+        },
+        {
+          "t": 9.217,
+          "label": "Enter the ice cave on Glacia"
+        },
+        {
+          "t": 15.8,
+          "label": "Return to the open track"
+        }
+      ],
+      "note": "17 seconds with the game’s own sound. Both ice cave runs play at double speed. <a href=\"media/gameplay.mp4\">Open the full-size comparison</a>."
+    },
+    {
+      "id": "pairs",
+      "nav": "Paired screenshots",
+      "title": "The same moments, frame by frame",
+      "kind": "cards",
+      "layout": "grid",
+      "intro": "Select a picture for a closer look. Each pair shows the same instant on the two sides of the video.",
+      "items": [
+        {
+          "id": "01-before-barrier",
+          "title": "The barrier, before",
+          "tag": "before",
+          "text": "At 318 points and 41 coins, the runner has cleared the obstacle. The yellow stripe still fills the camera’s view."
+        },
+        {
+          "id": "02-after-barrier",
+          "title": "The barrier, after",
+          "tag": "after",
+          "text": "At the same instant the barrier has retracted. You can already see the next striped obstacle down the corridor."
+        },
+        {
+          "id": "03-before-liftoff",
+          "title": "The ship, before",
+          "tag": "before",
+          "text": "As the ship leaves the pad, watch the orange trim around the engines and the outline of the cockpit. Those edges could flicker as the camera followed the ship."
+        },
+        {
+          "id": "04-after-liftoff",
+          "title": "The ship, after",
+          "tag": "after",
+          "text": "The cockpit and both engine housings keep their outlines as the station drops out of view."
+        },
+        {
+          "id": "05-before-entrance",
+          "title": "The ice cave, before",
+          "tag": "before",
+          "text": "Follow the pale floor up to the arch. Its edge could shimmer where the open track met the tunnel."
+        },
+        {
+          "id": "06-after-entrance",
+          "title": "The ice cave, after",
+          "tag": "after",
+          "text": "The threshold and the beam overhead each hold a single edge as the runner passes underneath."
+        },
+        {
+          "id": "07-before-exit",
+          "title": "Back into daylight, before",
+          "tag": "before",
+          "text": "At the far end of the cave, the bright sky makes the straight edge of the roof easier to follow."
+        },
+        {
+          "id": "08-after-exit",
+          "title": "Back into daylight, after",
+          "tag": "after",
+          "text": "The runner stays in the right lane as the roof passes overhead and the open track comes back into view."
+        }
+      ]
+    },
+    {
+      "id": "videos",
+      "nav": "Watch each run",
+      "title": "The two runs on their own",
+      "kind": "panels",
+      "panels": [
+        {
+          "title": "Before",
+          "items": [
+            "<video controls playsinline preload=\"metadata\" aria-label=\"Before the fixes\" src=\"media/before.mp4\" poster=\"media/01-before-barrier.jpg\" style=\"display:block;width:100%;max-width:380px;margin:0 auto;border-radius:18px\"></video>"
+          ]
+        },
+        {
+          "title": "After",
+          "items": [
+            "<video controls playsinline preload=\"metadata\" aria-label=\"After the fixes\" src=\"media/after.mp4\" poster=\"media/02-after-barrier.jpg\" style=\"display:block;width:100%;max-width:380px;margin:0 auto;border-radius:18px\"></video>"
+          ]
+        }
+      ]
+    }
+  ]
+}
